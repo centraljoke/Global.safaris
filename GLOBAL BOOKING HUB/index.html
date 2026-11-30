@@ -1,0 +1,2253 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#061a35">
+  <meta name="description" content="Global Safaris - Luxury hotels, international flights, Kenya wildlife safaris and worldwide travel experiences.">
+  <title>Global Safaris | Where Every Journey Becomes an Adventure.</title>
+
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://images.unsplash.com">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://flagcdn.com">
+
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/intl-tel-input@25.3.1/build/css/intlTelInput.css">
+
+  <style>
+    #google_translate_element {
+      position: fixed;
+      left: -10000px;
+      top: 0;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      opacity: 0;
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    .goog-te-gadget {
+      font-size: 0 !important;
+    }
+
+    .goog-te-gadget .goog-te-combo {
+      font-size: 14px !important;
+    }
+
+    .goog-te-banner-frame.skiptranslate {
+      display: none !important;
+    }
+
+    body {
+      top: 0 !important;
+    }
+
+    iframe.goog-te-menu-frame {
+      z-index: 99999 !important;
+    }
+
+    /* =========================================
+       GLOBAL SAFARIS — FOLDING HEADER
+    ========================================= */
+
+    .header {
+      transition: transform .35s ease, opacity .35s ease;
+      will-change: transform;
+    }
+
+    .header.header-folded {
+      transform: translateY(-110%);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    /* =========================================
+       GLOBAL SAFARIS — EARTH AND AIRPLANE LOGO
+    ========================================= */
+
+    .brand-logo.globe-logo {
+      display: flex;
+      flex: 0 0 180px;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 180px;
+      min-width: 180px;
+      padding: 0;
+      background: transparent !important;
+      border: none !important;
+      outline: none !important;
+      border-radius: 0 !important;
+      box-shadow: none !important;
+      animation: globeLogoReveal 1.5s ease-out both;
+    }
+
+    .globe-art {
+      position: relative;
+      display: flex;
+      width: 145px;
+      height: 125px;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .earth {
+      position: relative;
+      width: 105px;
+      height: 105px;
+      overflow: hidden;
+      border: 4px solid #f5bd45;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #1685b5, #06365f 75%);
+      box-shadow: 0 0 18px rgba(245, 189, 69, .45);
+    }
+
+    .continent {
+      position: absolute;
+      background: #64a84f;
+      opacity: .95;
+    }
+
+    .continent-africa {
+      top: 23px;
+      left: 39px;
+      width: 34px;
+      height: 53px;
+      clip-path: polygon(
+        25% 0,
+        78% 8%,
+        100% 35%,
+        72% 62%,
+        58% 100%,
+        35% 76%,
+        18% 49%,
+        0 20%
+      );
+    }
+
+    .continent-europe {
+      top: 17px;
+      left: 52px;
+      width: 32px;
+      height: 19px;
+      clip-path: polygon(
+        10% 30%,
+        40% 0,
+        100% 20%,
+        80% 85%,
+        35% 100%
+      );
+    }
+
+    .animal {
+      position: absolute;
+      z-index: 3;
+      font-size: 15px;
+      line-height: 1;
+    }
+
+    .elephant {
+      bottom: 20px;
+      left: 8px;
+    }
+
+    .giraffe {
+      top: 25px;
+      right: 8px;
+    }
+
+    .lion {
+      bottom: 5px;
+      left: 43px;
+    }
+
+    .zebra {
+      right: 8px;
+      bottom: 18px;
+    }
+
+    .acacia {
+      position: absolute;
+      z-index: 3;
+      top: 4px;
+      left: 37px;
+      font-size: 17px;
+    }
+
+    .orbit {
+      position: absolute;
+      width: 145px;
+      height: 53px;
+      border: 2px solid #f5bd45;
+      border-radius: 50%;
+      transform: rotate(-25deg);
+      pointer-events: none;
+    }
+
+    .logo-plane {
+      position: absolute;
+      z-index: 5;
+      top: 4px;
+      right: 3px;
+      color: #f5bd45;
+      font-size: 32px;
+      transform: rotate(-18deg);
+      text-shadow: 0 2px 5px rgba(0, 0, 0, .5);
+    }
+
+    .globe-brand-name {
+      color: #f5bd45;
+      font-family: 'Playfair Display', serif;
+      font-size: 15px;
+      font-weight: 900;
+      letter-spacing: 2px;
+      text-align: center;
+      white-space: nowrap;
+      text-shadow: 0 2px 8px rgba(245, 189, 69, .35);
+    }
+
+    @keyframes globeLogoReveal {
+      from {
+        opacity: 0;
+        transform: translateX(-25px) scale(.9);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateX(0) scale(1);
+      }
+    }
+
+    @media (max-width: 900px) {
+      .brand-logo.globe-logo {
+        flex-basis: 150px;
+        width: 150px;
+        min-width: 150px;
+      }
+
+      .globe-art {
+        transform: scale(.9);
+        margin: -5px 0;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .brand-logo.globe-logo {
+        flex-basis: 115px;
+        width: 115px;
+        min-width: 115px;
+        gap: 3px;
+      }
+
+      .globe-art {
+        transform: scale(.72);
+        margin: -15px 0;
+      }
+
+      .globe-brand-name {
+        font-size: 10px;
+        letter-spacing: 1px;
+      }
+    }
+
+    /* COUNTRY FLAG SELECTOR */
+
+    .country-selector {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+    }
+
+    .country-selector .country-current {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 52px;
+      height: 38px;
+      padding: 5px;
+      background: #0b2d56;
+      border: 1px solid #f5bd45;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background .2s ease, transform .2s ease;
+    }
+
+    .country-selector .country-current:hover {
+      background: #174b78;
+      transform: translateY(-1px);
+    }
+
+    .country-selector img {
+      display: block;
+      width: 30px;
+      height: 20px;
+      object-fit: cover;
+      border-radius: 2px;
+      box-shadow: 0 1px 3px rgba(0,0,0,.25);
+    }
+
+    .country-selector .country-current img {
+      width: 32px;
+      height: 22px;
+    }
+
+    .country-flag-menu {
+      display: none;
+      position: absolute;
+      top: calc(100% + 8px);
+      right: 0;
+      min-width: 58px;
+      padding: 7px;
+      background: #061a35;
+      border: 1px solid #f5bd45;
+      border-radius: 10px;
+      box-shadow: 0 10px 25px rgba(0,0,0,.3);
+      gap: 5px;
+      flex-direction: column;
+      z-index: 2000;
+    }
+
+    .country-flag-menu.open {
+      display: flex;
+    }
+
+    .country-flag-option {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 42px;
+      height: 32px;
+      padding: 5px;
+      background: transparent;
+      border: 1px solid transparent;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    .country-flag-option:hover,
+    .country-flag-option.selected {
+      background: #174b78;
+      border-color: #f5bd45;
+    }
+
+    .country-flag-option img {
+      width: 30px;
+      height: 20px;
+      object-fit: cover;
+    }
+
+    .country-native-select {
+      position: absolute !important;
+      width: 1px !important;
+      height: 1px !important;
+      padding: 0 !important;
+      margin: -1px !important;
+      overflow: hidden !important;
+      clip: rect(0, 0, 0, 0) !important;
+      white-space: nowrap !important;
+      border: 0 !important;
+    }
+
+    /* CEO NAME */
+
+    .brand-ceo {
+      display: block;
+      margin-top: 7px;
+      color: #f5bd45;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 1.8px;
+      text-transform: uppercase;
+      text-shadow: 0 2px 7px rgba(0, 0, 0, .55);
+    }
+
+    /* KENYA AIRWAYS PLANE */
+
+    .flight-banner {
+      overflow: hidden;
+    }
+
+    .kenya-plane-container {
+      width: 100%;
+      max-width: 1000px;
+      margin: 22px auto 0;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .kenya-airways-plane {
+      display: block;
+      width: min(700px, 95%);
+      height: 270px;
+      object-fit: contain;
+      margin: 0 auto;
+      animation: kenyaPlanePass 5s ease-in-out both;
+    }
+
+    @keyframes kenyaPlanePass {
+      0% {
+        opacity: 0;
+        transform: translateX(-120%);
+      }
+
+      15% {
+        opacity: 1;
+      }
+
+      85% {
+        opacity: 1;
+      }
+
+      100% {
+        opacity: 0;
+        transform: translateX(120%);
+      }
+    }
+
+    @media (max-width: 600px) {
+      .kenya-airways-plane {
+        height: 170px;
+      }
+    }
+
+    /* KENYA SGR TRAIN IMAGE AND LOGO */
+
+    .sgr-train-showcase {
+      width: 100%;
+      max-width: 1100px;
+      margin: 28px auto 5px;
+      text-align: center;
+    }
+
+    .sgr-train-photo {
+      display: block;
+      width: 100%;
+      max-height: 440px;
+      object-fit: cover;
+      object-position: center;
+      border-radius: 14px;
+    }
+
+    .sgr-brand-strip {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin: 14px auto 0;
+    }
+
+    .sgr-railways-logo {
+      width: 58px;
+      height: 58px;
+      object-fit: contain;
+      background: #fff;
+      border-radius: 50%;
+      padding: 5px;
+    }
+
+    .sgr-brand-text {
+      color: #f5bd45;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      text-align: left;
+    }
+
+    .sgr-image-credit {
+      margin-top: 8px;
+      font-size: 10px;
+      opacity: .75;
+    }
+
+    /* SOCIAL MEDIA CARDS */
+
+    .social-section {
+      width: 100%;
+      max-width: 1000px;
+      margin: 35px auto;
+      text-align: center;
+    }
+
+    .social-buttons {
+      display: grid !important;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 22px;
+      width: 100%;
+      margin: 30px auto;
+      align-items: stretch;
+    }
+
+    .social-item {
+      display: flex;
+      min-width: 0;
+      width: 100%;
+      padding: 9px;
+      background: linear-gradient(145deg, #10375f, #061a35);
+      border: 1px solid rgba(245, 189, 69, .65);
+      border-radius: 18px;
+      box-shadow: 0 9px 25px rgba(0, 0, 0, .22);
+      transition: transform .3s ease, box-shadow .3s ease, border-color .3s ease;
+      animation: socialCardEnter .7s ease both;
+    }
+
+    .social-item:nth-child(2) {
+      animation-delay: .15s;
+    }
+
+    .social-item:nth-child(3) {
+      animation-delay: .3s;
+    }
+
+    .social-item:hover {
+      transform: translateY(-8px);
+      border-color: #f5bd45;
+      box-shadow: 0 15px 32px rgba(245, 189, 69, .2);
+    }
+
+    .social-button {
+      display: flex !important;
+      align-items: center;
+      justify-content: flex-start;
+      gap: 15px;
+      width: 100%;
+      min-height: 90px;
+      padding: 18px;
+      color: #fff !important;
+      text-decoration: none !important;
+      border: 1px solid rgba(255, 255, 255, .12);
+      border-radius: 12px;
+      background: rgba(255, 255, 255, .045);
+      transition: background .3s ease, transform .3s ease;
+      text-align: left;
+    }
+
+    .social-button:hover {
+      color: #fff !important;
+      text-decoration: none !important;
+      transform: scale(1.025);
+      background: rgba(255, 255, 255, .1);
+    }
+
+    .social-icon {
+      display: flex;
+      flex: 0 0 52px;
+      width: 52px;
+      height: 52px;
+      align-items: center;
+      justify-content: center;
+      border-radius: 15px;
+      color: #fff;
+      font-size: 30px;
+      font-weight: 900;
+      background: #061a35;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, .25);
+    }
+
+    .tiktok-button .social-icon {
+      background: linear-gradient(135deg, #111, #292929);
+      text-shadow: 2px 2px #ee1d52, -2px -2px #69c9d0;
+    }
+
+    .facebook-button .social-icon {
+      background: #1877f2;
+      font-family: Arial, sans-serif;
+      font-size: 38px;
+    }
+
+    .instagram-button .social-icon {
+      background: linear-gradient(45deg, #feda75, #fa7e1e, #d62976, #962fbf, #4f5bd5);
+      font-size: 35px;
+    }
+
+    .social-button-text {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      min-width: 0;
+    }
+
+    .social-button-text strong {
+      display: block;
+      color: #f5bd45;
+      font-size: 17px;
+      font-weight: 800;
+      letter-spacing: .5px;
+    }
+
+    .social-button-text small {
+      display: block;
+      color: #fff;
+      font-size: 12px;
+      overflow-wrap: anywhere;
+      opacity: .85;
+    }
+
+    @keyframes socialCardEnter {
+      from {
+        opacity: 0;
+        transform: translateY(25px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @media (max-width: 750px) {
+      .social-buttons {
+        grid-template-columns: 1fr;
+        max-width: 480px;
+        gap: 15px;
+      }
+
+      .social-button {
+        min-height: 82px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .social-item {
+        animation: none;
+        transition: none;
+      }
+
+      .social-item:hover,
+      .social-button:hover {
+        transform: none;
+      }
+
+      .brand-logo.globe-logo {
+        animation: none;
+      }
+    }
+
+    /* =========================================
+       TICKETS — LOCKED CARDS
+    ========================================= */
+
+    #tickets .service-card {
+      position: relative;
+      overflow: hidden;
+      cursor: not-allowed;
+    }
+
+    #tickets .ticket-lock {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin: 12px 0;
+      padding: 10px;
+      color: #f5bd45;
+      background: rgba(245, 189, 69, .12);
+      border: 1px solid #f5bd45;
+      border-radius: 9px;
+      font-weight: 800;
+      letter-spacing: 1px;
+    }
+
+    #tickets .service-card a {
+      display: inline-block;
+      opacity: .55;
+      cursor: not-allowed !important;
+      pointer-events: none !important;
+      text-decoration: none !important;
+    }
+
+    #tickets .service-card a:hover {
+      transform: none !important;
+    }
+
+    /* INTERNATIONAL PHONE INPUT */
+
+    .iti {
+      width: 100%;
+      display: block;
+    }
+
+    .iti input,
+    .iti input[type="tel"] {
+      width: 100% !important;
+      box-sizing: border-box;
+    }
+
+    .iti__country-list {
+      z-index: 9999 !important;
+      max-width: min(320px, 85vw);
+      color: #061a35;
+    }
+
+    .iti__selected-country {
+      background: rgba(245, 189, 69, .08);
+    }
+
+    .iti__selected-country:hover {
+      background: rgba(245, 189, 69, .18);
+    }
+
+    @media (max-width: 600px) {
+      .iti__country-list {
+        max-width: 280px;
+      }
+    }
+  </style>
+
+  <script>
+    function googleTranslateElementInit() {
+      if (
+        !window.google ||
+        !google.translate ||
+        !google.translate.TranslateElement
+      ) {
+        return;
+      }
+
+      new google.translate.TranslateElement({
+        pageLanguage: "en",
+        includedLanguages: "sw,fr,de,es,it,pt,ar,zh-CN,nl,ru,ja,hi,tr,ko",
+        autoDisplay: false
+      }, "google_translate_element");
+
+      connectLanguageSelector();
+    }
+
+    function connectLanguageSelector() {
+      const languageSelect = document.getElementById("languageSelect");
+
+      if (!languageSelect || languageSelect.dataset.translateConnected) {
+        return;
+      }
+
+      languageSelect.dataset.translateConnected = "true";
+
+      languageSelect.addEventListener("change", function () {
+        const selectedLanguage = this.value;
+
+        const googleLanguage =
+          selectedLanguage === "zh" ? "zh-CN" : selectedLanguage;
+
+        function applyLanguage(attempt = 0) {
+          const googleSelect = document.querySelector(".goog-te-combo");
+
+          if (!googleSelect) {
+            if (attempt < 20) {
+              setTimeout(() => applyLanguage(attempt + 1), 500);
+            }
+            return;
+          }
+
+          googleSelect.value =
+            selectedLanguage === "en" ? "" : googleLanguage;
+
+          googleSelect.dispatchEvent(new Event("change", {
+            bubbles: true
+          }));
+        }
+
+        applyLanguage();
+      });
+    }
+  </script>
+</head>
+
+<body>
+
+<div id="google_translate_element" aria-hidden="true"></div>
+
+<header class="header">
+
+  <a href="#" class="brand brand-logo-link" data-page="home" aria-label="Global Safaris Home">
+
+    <!-- GLOBAL SAFARIS EARTH AND AIRPLANE LOGO -->
+
+    <div class="brand-logo globe-logo" aria-label="Global Safaris globe with airplane and African wildlife">
+
+      <div class="globe-art">
+
+        <div class="earth">
+
+          <div class="continent continent-africa"></div>
+          <div class="continent continent-europe"></div>
+
+          <span class="animal elephant" aria-hidden="true">🐘</span>
+          <span class="animal giraffe" aria-hidden="true">🦒</span>
+          <span class="animal lion" aria-hidden="true">🦁</span>
+          <span class="animal zebra" aria-hidden="true">🦓</span>
+
+          <span class="acacia" aria-hidden="true">🌳</span>
+
+        </div>
+
+        <div class="orbit"></div>
+
+        <div class="logo-plane" aria-hidden="true">✈</div>
+
+      </div>
+
+      <div class="globe-brand-name">GLOBAL SAFARIS</div>
+
+    </div>
+
+    <span class="brand-wording">
+      <strong>GLOBAL SAFARIS</strong>
+      <small>WHERE EVERY JOURNEY BECOMES AN ADVENTURE.</small>
+      <small class="brand-ceo">CEO [EDWIN.OGARO]</small>
+    </span>
+
+  </a>
+
+  <button class="menu-toggle" id="menuToggle" aria-label="Open menu">☰</button>
+
+  <nav class="navigation" id="navigation">
+    <button class="nav-link active" data-page="home">⌂ <span>Home</span></button>
+    <button class="nav-link" data-page="hotels">▣ <span>Hotels</span></button>
+    <button class="nav-link" data-page="wildlife">♧ <span>Wildlife</span></button>
+    <button class="nav-link" data-page="flights">✈ <span>Flights</span></button>
+    <button class="nav-link" data-page="sgr">🇰🇪 <span>SGR</span></button>
+    <button class="nav-link" data-page="tickets">▤ <span>Tickets</span></button>
+    <button class="nav-link" data-page="shopping">▣ <span>Shopping</span></button>
+    <button class="nav-link" data-page="aiChat">💬 <span>AI Chat</span></button>
+    <button class="nav-link" data-page="contact">☎ <span>Contact</span></button>
+  </nav>
+
+  <div class="header-actions">
+
+    <select id="languageSelect" aria-label="Choose website language">
+      <option value="en">🇬🇧 English</option>
+      <option value="sw">🇰🇪 Kiswahili</option>
+      <option value="fr">🇫🇷 Français</option>
+      <option value="de">🇩🇪 Deutsch</option>
+      <option value="es">🇪🇸 Español</option>
+      <option value="it">🇮🇹 Italiano</option>
+      <option value="pt">🇵🇹 Português</option>
+      <option value="ar">🇸🇦 العربية</option>
+      <option value="zh">🇨🇳 中文</option>
+      <option value="nl">🇳🇱 Nederlands</option>
+      <option value="ru">🇷🇺 Русский</option>
+      <option value="ja">🇯🇵 日本語</option>
+      <option value="hi">🇮🇳 हिन्दी</option>
+      <option value="tr">🇹🇷 Türkçe</option>
+      <option value="ko">🇰🇷 한국어</option>
+    </select>
+
+    <div class="country-selector" id="countryFlagSelector">
+
+      <button type="button" class="country-current" id="countryFlagButton" aria-label="Choose country" aria-expanded="false" aria-controls="countryFlagMenu">
+        <img id="currentCountryFlag" src="https://flagcdn.com/w80/ca.png" alt="Canada flag">
+      </button>
+
+      <div class="country-flag-menu" id="countryFlagMenu" role="group" aria-label="Choose a country">
+
+        <button type="button" class="country-flag-option" data-country="KE" aria-label="Kenya" title="Kenya">
+          <img src="https://flagcdn.com/w80/ke.png" alt="Kenya flag">
+        </button>
+
+        <button type="button" class="country-flag-option" data-country="US" aria-label="United States" title="United States">
+          <img src="https://flagcdn.com/w80/us.png" alt="United States flag">
+        </button>
+
+        <button type="button" class="country-flag-option" data-country="AU" aria-label="Australia" title="Australia">
+          <img src="https://flagcdn.com/w80/au.png" alt="Australia flag">
+        </button>
+
+        <button type="button" class="country-flag-option selected" data-country="CA" aria-label="Canada" title="Canada">
+          <img src="https://flagcdn.com/w80/ca.png" alt="Canada flag">
+        </button>
+
+      </div>
+
+      <select id="countrySelect" class="country-native-select" aria-label="Selected country">
+        <option value="KE">Kenya</option>
+        <option value="US">United States</option>
+        <option value="AU">Australia</option>
+        <option value="CA" selected>Canada</option>
+      </select>
+
+    </div>
+
+  </div>
+
+</header>
+
+<main>
+
+<!-- HOME PAGE -->
+
+<section class="page active" id="home">
+
+  <section class="hotel-hero">
+
+    <div class="hero-overlay">
+      <h1>Kenya <span>Luxury</span> & Safari Hotels</h1>
+      <h2>Experience world-class hospitality in the heart of Africa</h2>
+
+      <div class="hero-benefits">
+        <span>▣ &nbsp;40+ Hotels</span>
+        <span>★ &nbsp;Exceptional Stays</span>
+        <span>◆ &nbsp;Booking Assistance</span>
+      </div>
+    </div>
+
+    <form class="hotel-search" id="homeHotelSearch">
+
+      <label>
+        <span>Check-in</span>
+        <input type="date" id="homeCheckIn" required>
+      </label>
+
+      <label>
+        <span>Check-out</span>
+        <input type="date" id="homeCheckOut" required>
+      </label>
+
+      <label>
+        <span>Guests</span>
+        <select id="homeGuests">
+          <option>1 Adult</option>
+          <option selected>2 Adults</option>
+          <option>3 Adults</option>
+          <option>4 Adults</option>
+          <option>Family</option>
+        </select>
+      </label>
+
+      <button class="gold-button search-button">⌕ &nbsp; Search Hotels</button>
+
+    </form>
+
+  </section>
+
+  <section class="hotel-content">
+
+    <div class="category-tabs" id="homeHotelTabs">
+      <button class="category-tab active" data-category="All">All Hotels (40+)</button>
+      <button class="category-tab" data-category="Nairobi">Nairobi</button>
+      <button class="category-tab" data-category="Mombasa">Mombasa</button>
+      <button class="category-tab" data-category="Maasai Mara">Maasai Mara</button>
+      <button class="category-tab" data-category="Naivasha">Naivasha</button>
+      <button class="category-tab" data-category="Diani Beach">Diani Beach</button>
+      <button class="category-tab" data-category="Other">Other Destinations</button>
+    </div>
+
+    <div class="section-heading">
+      <div>
+        <h2>Featured Hotels</h2>
+        <p>Discover outstanding places to stay across Kenya.</p>
+      </div>
+
+      <button class="outline-button" data-page="hotels">View All Hotels →</button>
+    </div>
+
+    <div class="hotel-grid" id="homeHotelGrid"></div>
+
+  </section>
+
+</section>
+
+<!-- HOTELS PAGE -->
+
+<section class="page inner-page" id="hotels">
+
+  <div class="page-banner hotel-banner">
+    <p>GLOBAL SAFARIS / KENYA</p>
+    <h1>Explore Kenya's Finest Hotels</h1>
+    <p>Safari lodges, luxury city hotels and beautiful beach resorts.</p>
+  </div>
+
+  <div class="content-wrap">
+
+    <div class="filter-bar">
+      <input type="search" id="hotelSearch" placeholder="Search hotel or location...">
+
+      <select id="hotelFilter">
+        <option value="All">All destinations</option>
+        <option>Nairobi</option>
+        <option>Mombasa</option>
+        <option>Maasai Mara</option>
+        <option>Naivasha</option>
+        <option>Diani Beach</option>
+        <option>Other</option>
+      </select>
+    </div>
+
+    <div class="hotel-grid" id="allHotelGrid"></div>
+
+  </div>
+
+</section>
+
+<!-- HOTEL DETAILS -->
+
+<section class="page inner-page" id="hotelDetailsPage">
+
+  <div class="page-banner hotel-banner">
+    <p>GLOBAL SAFARIS / HOTEL RESERVATIONS</p>
+    <h1>Hotel Details & Booking</h1>
+    <p>Discover your selected hotel and request your stay.</p>
+  </div>
+
+  <div class="content-wrap">
+
+    <button type="button" class="outline-button" data-page="hotels">← Back to Hotels</button>
+
+    <div id="selectedHotelDetails" class="selected-hotel-details"></div>
+
+    <div class="flight-box hotel-booking-box">
+
+      <h2>Complete Your Hotel Booking Request</h2>
+      <p class="muted">Enter your details to request a reservation.</p>
+
+      <form id="hotelBookingForm">
+
+        <input type="hidden" id="selectedHotelName" name="hotel">
+
+        <div class="form-grid">
+
+          <label>
+            Full name
+            <input type="text" name="fullName" placeholder="Your full name" required>
+          </label>
+
+          <label>
+            Email address
+            <input type="email" name="email" placeholder="name@example.com" required>
+          </label>
+
+          <label>
+            Phone number
+            <input type="tel" name="phone" class="international-phone" placeholder="Enter phone number" required>
+          </label>
+
+          <label>
+            Number of guests
+            <select name="guests" required>
+              <option>1 Guest</option>
+              <option selected>2 Guests</option>
+              <option>3 Guests</option>
+              <option>4 Guests</option>
+              <option>5 Guests</option>
+              <option>6+ Guests</option>
+            </select>
+          </label>
+
+          <label>
+            Check-in date
+            <input type="date" name="checkIn" id="hotelBookingCheckIn" required>
+          </label>
+
+          <label>
+            Check-out date
+            <input type="date" name="checkOut" id="hotelBookingCheckOut" required>
+          </label>
+
+          <label>
+            Room type
+            <select name="roomType">
+              <option>Standard Room</option>
+              <option>Deluxe Room</option>
+              <option>Executive Room</option>
+              <option>Suite</option>
+              <option>Family Room</option>
+            </select>
+          </label>
+
+        </div>
+
+        <label>
+          Additional requests
+          <textarea name="message" rows="3" placeholder="Any special requests or preferences?"></textarea>
+        </label>
+
+        <button type="submit" class="gold-button submit-button">Request Hotel Booking →</button>
+
+        <p class="form-note">Your request is subject to hotel availability and confirmation.</p>
+
+      </form>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- WILDLIFE PAGE -->
+
+<section class="page inner-page" id="wildlife">
+
+  <div class="page-banner wildlife-banner">
+    <p>DISCOVER AFRICA</p>
+    <h1>Kenya Wildlife & Safari Adventures</h1>
+    <p>Explore Kenya's extraordinary wildlife and breathtaking national parks.</p>
+  </div>
+
+  <div class="content-wrap">
+
+    <div class="section-heading">
+      <div>
+        <h2>Choose a County or Wildlife Area</h2>
+        <p>Select a highlighted wildlife destination to discover its animals and safari experiences.</p>
+      </div>
+    </div>
+
+    <div class="wildlife-area-tabs" id="wildlifeAreaTabs">
+      <button class="category-tab active" data-wildlife-area="All">All Wildlife Areas</button>
+      <button class="category-tab" data-wildlife-area="Narok">Narok County</button>
+      <button class="category-tab" data-wildlife-area="Kajiado">Kajiado County</button>
+      <button class="category-tab" data-wildlife-area="Nakuru">Nakuru County</button>
+      <button class="category-tab" data-wildlife-area="Laikipia">Laikipia County</button>
+      <button class="category-tab" data-wildlife-area="Kwale">Kwale County</button>
+      <button class="category-tab" data-wildlife-area="Taita-Taveta">Taita-Taveta County</button>
+      <button class="category-tab" data-wildlife-area="Meru">Meru County</button>
+      <button class="category-tab" data-wildlife-area="Samburu">Samburu County</button>
+    </div>
+
+    <div class="wildlife-grid" id="wildlifeGrid"></div>
+
+  </div>
+
+</section>
+
+<!-- WILDLIFE BOOKING -->
+
+<section class="page inner-page" id="wildlifeBookingPage">
+
+  <div class="page-banner wildlife-banner">
+    <p>GLOBAL SAFARIS / WILDLIFE ADVENTURES</p>
+    <h1>Your Wildlife Safari Experience</h1>
+    <p>Explore the animals and wildlife experiences at your selected destination.</p>
+  </div>
+
+  <div class="content-wrap">
+
+    <button type="button" class="outline-button" data-page="wildlife">← Back to Wildlife</button>
+
+    <div id="selectedWildlifeDetails" class="selected-wildlife-details"></div>
+
+    <div class="flight-box wildlife-booking-box">
+
+      <h2>Book Your Wildlife Safari</h2>
+      <p class="muted">Complete the form to request your safari experience.</p>
+
+      <form id="wildlifeBookingForm">
+
+        <input type="hidden" id="selectedWildlifeName" name="destination">
+
+        <div class="form-grid">
+
+          <label>
+            Full name
+            <input name="fullName" required placeholder="Your full name">
+          </label>
+
+          <label>
+            Email address
+            <input type="email" name="email" required placeholder="name@example.com">
+          </label>
+
+          <label>
+            Phone number
+            <input type="tel" name="phone" class="international-phone" required placeholder="Enter phone number">
+          </label>
+
+          <label>
+            Safari date
+            <input type="date" name="safariDate" id="wildlifeSafariDate" required>
+          </label>
+
+          <label>
+            Adults
+            <input type="number" name="adults" min="1" value="1" required>
+          </label>
+
+          <label>
+            Children
+            <input type="number" name="children" min="0" value="0">
+          </label>
+
+          <label>
+            Safari experience
+            <select name="experience">
+              <option>Game Drive</option>
+              <option>Guided Wildlife Safari</option>
+              <option>Photography Safari</option>
+              <option>Family Safari</option>
+              <option>Full-Day Safari</option>
+            </select>
+          </label>
+
+        </div>
+
+        <label>
+          Additional information
+          <textarea name="message" rows="3" placeholder="Tell us about your safari preferences..."></textarea>
+        </label>
+
+        <button type="submit" class="gold-button submit-button">Request Safari Booking →</button>
+
+        <p class="form-note">Safari requests are subject to availability and confirmation.</p>
+
+      </form>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- FLIGHTS PAGE -->
+
+<section class="page inner-page" id="flights">
+
+  <div class="page-banner flight-banner">
+    <p>GLOBAL SAFARIS / WORLDWIDE TRAVEL</p>
+    <h1>Discover the World by Air</h1>
+    <p>Choose your preferred airline and plan your journey.</p>
+
+    <div class="kenya-plane-container">
+      <img
+        class="kenya-airways-plane"
+        src="https://www.edelman.com/sites/g/files/aatuss191/files/africa/2024-05/Kenya%20Airways.jpg"
+        alt="Kenya Airways passenger aircraft"
+        loading="lazy"
+      >
+    </div>
+
+  </div>
+
+  <div class="content-wrap">
+
+    <section class="airline-selection">
+
+      <div class="section-heading">
+        <div>
+          <h2>Choose Your Airline</h2>
+          <p>Select an airline to open its flight booking form.</p>
+        </div>
+      </div>
+
+      <div class="airline-grid" id="airlineGrid"></div>
+
+    </section>
+
+  </div>
+
+</section>
+
+<!-- AIRLINE BOOKING -->
+
+<section class="page inner-page" id="airlineBookingPage">
+
+  <div class="page-banner flight-banner">
+    <p>GLOBAL SAFARIS / AIRLINE BOOKING</p>
+    <h1>Complete Your Flight Booking</h1>
+    <p>Enter your travel and passenger details below.</p>
+  </div>
+
+  <div class="content-wrap">
+
+    <button type="button" class="outline-button" data-page="flights">← Back to Airlines</button>
+
+    <div class="flight-box" id="flightBookingPanel">
+
+      <div class="flight-booking-heading">
+        <h2>International Flight Booking</h2>
+        <p class="muted">Enter your travel details to calculate your estimated fare.</p>
+        <div id="selectedAirlineDisplay" class="selected-airline-display">Please select an airline above.</div>
+      </div>
+
+      <section class="aircraft-selection">
+        <h3>Available Aircraft</h3>
+        <p>Search and choose an aircraft operated by your selected airline.</p>
+        <input type="search" id="aircraftSearch" placeholder="Search aircraft name..." aria-label="Search aircraft">
+        <div id="aircraftGrid" class="aircraft-grid"></div>
+      </section>
+
+      <form id="flightForm">
+
+        <div class="trip-options">
+          <label><input type="radio" name="tripType" value="Round trip" checked> Round trip</label>
+          <label><input type="radio" name="tripType" value="One way"> One way</label>
+        </div>
+
+        <div class="form-grid">
+
+          <label>
+            Departure country
+            <input name="departureCountry" id="departureCountry" placeholder="e.g. Kenya" required>
+          </label>
+
+          <label>
+            Destination country
+            <input name="destinationCountry" id="destinationCountry" placeholder="e.g. United Kingdom" required>
+          </label>
+
+          <label>
+            Departure airport / city
+            <input name="departure" id="departure" placeholder="e.g. Nairobi (NBO)" required>
+          </label>
+
+          <label>
+            Arrival airport / city
+            <input name="destination" id="destination" placeholder="e.g. London (LHR)" required>
+          </label>
+
+          <label>
+            Departure date
+            <input type="date" id="flightDepartureDate" name="departureDate" required>
+          </label>
+
+          <label id="returnDateField">
+            Return date
+            <input type="date" id="flightReturnDate" name="returnDate">
+          </label>
+
+          <label>
+            Preferred airline
+            <select name="airline" id="flightAirline" required>
+              <option value="">Choose an airline</option>
+              <option>Kenya Airways</option>
+              <option>Emirates</option>
+              <option>Qatar Airways</option>
+              <option>Turkish Airlines</option>
+              <option>United Airlines</option>
+              <option>SWISS</option>
+              <option>British Airways</option>
+              <option>Lufthansa</option>
+              <option>Air France</option>
+              <option>Ethiopian Airlines</option>
+              <option>Etihad Airways</option>
+              <option>Singapore Airlines</option>
+              <option>KLM</option>
+              <option>American Airlines</option>
+              <option>Other</option>
+            </select>
+          </label>
+
+          <label>
+            Travel class
+            <select name="travelClass" id="travelClass">
+              <option value="Economy">Economy</option>
+              <option value="Business">Business</option>
+              <option value="First Class">First Class</option>
+            </select>
+          </label>
+
+        </div>
+
+        <h3>Passengers</h3>
+
+        <div class="passenger-grid">
+
+          <label>
+            Adults (12+)
+            <div class="counter">
+              <button type="button" data-counter="adults" data-change="-1">−</button>
+              <input id="adults" name="adults" type="number" value="1" min="1" max="20">
+              <button type="button" data-counter="adults" data-change="1">+</button>
+            </div>
+          </label>
+
+          <label>
+            Children (2–11)
+            <div class="counter">
+              <button type="button" data-counter="children" data-change="-1">−</button>
+              <input id="children" name="children" type="number" value="0" min="0" max="20">
+              <button type="button" data-counter="children" data-change="1">+</button>
+            </div>
+          </label>
+
+          <label>
+            Infants (under 2)
+            <div class="counter">
+              <button type="button" data-counter="infants" data-change="-1">−</button>
+              <input id="infants" name="infants" type="number" value="0" min="0" max="20">
+              <button type="button" data-counter="infants" data-change="1">+</button>
+            </div>
+          </label>
+
+        </div>
+
+        <div class="flight-total-panel" id="flightTotalPanel" aria-live="polite">
+          <div class="fare-row total-fare-row">
+            <span>TOTAL AMOUNT</span>
+            <strong id="flightTotal">$0.00</strong>
+          </div>
+        </div>
+
+        <label>
+          Baggage preference
+          <select name="baggage">
+            <option>Standard airline baggage allowance</option>
+            <option>20 kg</option>
+            <option>23 kg</option>
+            <option>30 kg</option>
+            <option>32 kg</option>
+            <option>Extra baggage requested</option>
+          </select>
+        </label>
+
+        <h3>Passenger Contact Details</h3>
+
+        <div class="form-grid">
+
+          <label>
+            Full name
+            <input name="fullName" placeholder="Full passenger name" required>
+          </label>
+
+          <label>
+            Passport number
+            <input
+              type="text"
+              name="passportNumber"
+              placeholder="Enter passport number"
+              autocomplete="off"
+              required
+            >
+          </label>
+
+          <label>
+            Email address
+            <input type="email" name="email" placeholder="name@example.com" required>
+          </label>
+
+          <label>
+            Phone number
+            <input type="tel" name="phone" class="international-phone" placeholder="Enter phone number" required>
+          </label>
+
+        </div>
+
+        <label>
+          Additional travel information
+          <textarea name="message" rows="3" placeholder="Any special requests?"></textarea>
+        </label>
+
+        <button class="gold-button submit-button" type="submit">Submit Flight Booking Request →</button>
+
+        <p class="form-note">This is a booking enquiry, not a confirmed ticket. Prices and availability must be verified before purchase.</p>
+
+      </form>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- SGR PAGE -->
+
+<section class="page inner-page" id="sgr">
+
+  <div class="page-banner sgr-banner">
+
+    <p>GLOBAL SAFARIS / KENYA RAILWAYS</p>
+
+    <h1 class="sgr-main-heading">
+      <span class="sgr-kenya-flag">🇰🇪</span>
+      MADARAKA EXPRESS
+    </h1>
+
+    <p>Travel aboard Kenya's Standard Gauge Railway. Plan your journey and request your SGR booking.</p>
+
+    <div class="sgr-train-showcase">
+
+      <img
+        class="sgr-train-photo"
+        src="https://commons.wikimedia.org/wiki/Special:FilePath/New_SGR_train_Nairobi.jpg"
+        alt="Kenya SGR Madaraka Express passenger train at Mombasa Terminus"
+        loading="lazy"
+        onerror="this.onerror=null;this.src='https://commons.wikimedia.org/wiki/Special:FilePath/Express_passenger_train_on_the_Mombasa_-_Nairobi_Standard_Gauge_Railway_(SGR).jpg';"
+      >
+
+      <div class="sgr-brand-strip">
+
+        <img
+          class="sgr-railways-logo"
+          src="https://commons.wikimedia.org/wiki/Special:FilePath/Kenya_Railways_Logo.svg"
+          alt="Kenya Railways logo"
+          loading="lazy"
+        >
+
+        <div class="sgr-brand-text">
+          <strong>KENYA RAILWAYS</strong>
+          <div>MADARAKA EXPRESS</div>
+        </div>
+
+      </div>
+
+      <p class="sgr-image-credit">
+        Kenya SGR train photograph: Erasmus Kamugisha, Wikimedia Commons.
+        <a href="https://commons.wikimedia.org/wiki/File:New_SGR_train_Nairobi.jpg" target="_blank" rel="noopener">View photograph and image details</a>.
+      </p>
+
+    </div>
+
+  </div>
+
+  <div class="content-wrap">
+
+    <div class="flight-box sgr-booking-box">
+
+      <div class="flight-booking-heading">
+        <h2>Kenya SGR Train Booking</h2>
+        <p class="muted">Select your Madaraka Express service, departure station and destination.</p>
+      </div>
+
+      <form id="sgrForm">
+
+        <div class="form-grid">
+
+          <label>
+            Train type
+            <select id="sgrTrainType" name="trainType" required>
+              <option value="">Choose train type</option>
+              <option value="Inter-county">Inter-county</option>
+              <option value="Express">Express</option>
+              <option value="Suswa train">Suswa train</option>
+            </select>
+          </label>
+
+          <label>
+            Departure terminal
+            <select id="sgrFrom" name="from" required>
+              <option value="">Select departure terminal</option>
+              <option>Nairobi Terminus</option>
+              <option>Mombasa Terminus</option>
+              <option>Voi Station</option>
+              <option>Mtito Andei Station</option>
+              <option>Kibwezi Station</option>
+              <option>Emali Station</option>
+              <option>Athi River Station</option>
+              <option>Mariakani Station</option>
+              <option>Miasenyi Station</option>
+              <option>Suswa Station</option>
+            </select>
+          </label>
+
+          <label>
+            Destination terminal
+            <select id="sgrTo" name="to" required>
+              <option value="">Select destination terminal</option>
+              <option>Mombasa Terminus</option>
+              <option>Voi Station</option>
+              <option>Nairobi Terminus</option>
+              <option>Mtito Andei Station</option>
+              <option>Kibwezi Station</option>
+              <option>Emali Station</option>
+              <option>Athi River Station</option>
+              <option>Mariakani Station</option>
+              <option>Miasenyi Station</option>
+              <option>Suswa Station</option>
+            </select>
+          </label>
+
+          <label>
+            Departure date
+            <input type="date" id="sgrDate" name="departureDate" required>
+          </label>
+
+          <label>
+            Departure time
+            <select id="sgrTime" name="departureTime" required>
+              <option value="">Choose departure time</option>
+              <option value="8:00 AM">8:00 AM — Inter-county</option>
+              <option value="8:50 AM">8:50 AM — Suswa train</option>
+              <option value="3:00 PM">3:00 PM — Express</option>
+              <option value="10:00 PM">10:00 PM — Night Express</option>
+            </select>
+          </label>
+
+        </div>
+
+        <p class="form-note">Train times depend on the selected service and travel date. Suswa services operate on selected days.</p>
+
+        <button type="submit" class="gold-button submit-button">Book Madaraka Express →</button>
+
+      </form>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- SGR PASSENGER PAGE -->
+
+<section class="page inner-page" id="sgrPassengerPage">
+
+  <div class="page-banner sgr-banner">
+    <p>GLOBAL SAFARIS / KENYA RAILWAYS</p>
+    <h1>Complete Your Madaraka Express Booking</h1>
+    <p>Choose your passengers and preferred coach.</p>
+  </div>
+
+  <div class="content-wrap">
+
+    <button type="button" class="outline-button" data-page="sgr">← Back to SGR Search</button>
+
+    <div class="flight-box sgr-passenger-box">
+
+      <div id="sgrSelectedJourney" class="sgr-selected-journey"></div>
+
+      <form id="sgrPassengerForm">
+
+        <h2>Passenger Selection</h2>
+
+        <div class="passenger-grid">
+
+          <label>
+            Adults
+            <div class="counter">
+              <button type="button" data-counter="sgrAdults" data-change="-1">−</button>
+              <input id="sgrAdults" name="adults" type="number" value="1" min="1" max="10">
+              <button type="button" data-counter="sgrAdults" data-change="1">+</button>
+            </div>
+          </label>
+
+          <label>
+            Children (12–17 years)
+            <div class="counter">
+              <button type="button" data-counter="sgrChildren" data-change="-1">−</button>
+              <input id="sgrChildren" name="children" type="number" value="0" min="0" max="10">
+              <button type="button" data-counter="sgrChildren" data-change="1">+</button>
+            </div>
+          </label>
+
+        </div>
+
+        <h3>Choose Coach Type</h3>
+
+        <div class="coach-options">
+
+          <label>
+            <input type="radio" name="coachType" value="Economy" checked>
+            <span>Economy Class</span>
+          </label>
+
+          <label>
+            <input type="radio" name="coachType" value="Business">
+            <span>Business Class</span>
+          </label>
+
+        </div>
+
+        <div class="sgr-fare-panel" id="sgrFarePanel">
+
+          <h3>SGR Fare Summary</h3>
+
+          <div class="fare-row">
+            <span>Adults</span>
+            <strong id="sgrAdultFare">$0.00</strong>
+          </div>
+
+          <div class="fare-row">
+            <span>Children (12–17 years)</span>
+            <strong id="sgrChildFare">$0.00</strong>
+          </div>
+
+          <div class="fare-row">
+            <span>Coach type</span>
+            <strong id="sgrCoachDisplay">Economy</strong>
+          </div>
+
+          <div class="fare-row">
+            <span>Booking charge</span>
+            <strong id="sgrBookingCharge">$300.00</strong>
+          </div>
+
+          <div class="fare-row total-fare-row">
+            <span>ENTIRE BOOKING TOTAL</span>
+            <strong id="sgrGrandTotal">$300.00</strong>
+          </div>
+
+        </div>
+
+        <h3>Passenger Contact Details</h3>
+
+        <div class="form-grid">
+
+          <label>
+            Full name
+            <input type="text" name="fullName" required placeholder="Your full name">
+          </label>
+
+          <label>
+            Email address
+            <input type="email" name="email" required placeholder="name@example.com">
+          </label>
+
+          <label>
+            Phone number
+            <input type="tel" name="phone" class="international-phone" required placeholder="Enter phone number">
+          </label>
+
+        </div>
+
+        <label>
+          Additional information
+          <textarea name="message" rows="3" placeholder="Any additional travel information?"></textarea>
+        </label>
+
+        <button type="submit" class="gold-button submit-button">Confirm SGR Booking Request →</button>
+
+        <p class="form-note">This is a booking request. Your journey and payment arrangements require confirmation.</p>
+
+        <div id="sgrSuccessMessage" class="sgr-success-message success-message booking-success-message" role="status" aria-live="polite" hidden>
+          <h2>✓ Successful Booking Request!</h2>
+          <p>Your booking request was submitted successfully. You will be contacted for payment arrangements and the total payment amount.</p>
+        </div>
+
+      </form>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- TICKETS — LOCKED -->
+
+<section class="page inner-page" id="tickets">
+
+  <div class="page-banner event-banner">
+    <p>LIVE EXPERIENCES</p>
+    <h1>Events, Sports & Concert Tickets</h1>
+    <p>Find official ticket providers for events around the world.</p>
+  </div>
+
+  <div class="content-wrap">
+
+    <div class="tickets-update-warning" role="status" aria-live="polite">
+
+      <div class="tickets-warning-icon" aria-hidden="true">⚠</div>
+
+      <div class="tickets-warning-content">
+        <strong>THIS SECTION IS STILL UNDER UPDATE</strong>
+        <p>Our Tickets service is currently being updated. Please check back soon!</p>
+      </div>
+
+      <div class="tickets-warning-light" aria-hidden="true"></div>
+
+    </div>
+
+    <div class="service-grid">
+
+      <article class="service-card">
+        <h3>⚽ Football & Sports</h3>
+        <div class="ticket-lock" aria-label="Locked">🔒 LOCKED</div>
+        <p>Explore official sports ticket sellers.</p>
+        <a href="#" aria-disabled="true" tabindex="-1">🔒 Temporarily Unavailable</a>
+      </article>
+
+      <article class="service-card">
+        <h3>🎵 Concerts & Music</h3>
+        <div class="ticket-lock" aria-label="Locked">🔒 LOCKED</div>
+        <p>Discover concerts and live entertainment.</p>
+        <a href="#" aria-disabled="true" tabindex="-1">🔒 Temporarily Unavailable</a>
+      </article>
+
+      <article class="service-card">
+        <h3>🎭 Theatre & Shows</h3>
+        <div class="ticket-lock" aria-label="Locked">🔒 LOCKED</div>
+        <p>Find theatre, comedy and live performances.</p>
+        <a href="#" aria-disabled="true" tabindex="-1">🔒 Temporarily Unavailable</a>
+      </article>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- SHOPPING -->
+
+<section class="page inner-page" id="shopping">
+
+  <div class="page-banner shopping-banner">
+    <p>WORLDWIDE SHOPPING ASSISTANCE</p>
+    <h1>Discover Products Around the World</h1>
+    <p>Worldwide shopping experiences are coming soon.</p>
+  </div>
+
+  <div class="content-wrap">
+
+    <div class="shopping-update-warning" role="status" aria-live="polite">
+
+      <div class="shopping-warning-icon" aria-hidden="true">🛍️</div>
+
+      <div class="shopping-warning-content">
+        <strong>COMING SOON</strong>
+        <p>Our worldwide Shopping service is currently being prepared.</p>
+        <p>Something exciting is on its way. Please check back soon!</p>
+      </div>
+
+      <div class="shopping-warning-light" aria-hidden="true"></div>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- GLOBAL SAFARIS AI CHAT - SEPARATE PAGE -->
+
+<section class="page inner-page" id="aiChat">
+
+  <div class="page-banner">
+    <p>GLOBAL SAFARIS / CUSTOMER SUPPORT</p>
+    <h1>24/7 Global Safaris AI Assistant</h1>
+    <p>Choose your enquiry and connect with our animated live chat assistant.</p>
+  </div>
+
+  <div class="content-wrap">
+
+    <div class="global-ai-chat" id="globalAiChat">
+
+      <!-- ENQUIRY SELECTION SCREEN -->
+
+      <div class="ai-enquiry-screen" id="aiEnquiryScreen">
+
+        <div class="ai-chat-header">
+          <div class="ai-chat-avatar">🌍</div>
+
+          <div class="ai-chat-heading">
+            <h2>Global Safaris Assistant</h2>
+            <p><span class="ai-online-indicator"></span> Assistant available</p>
+          </div>
+
+          <span class="ai-chat-availability">24/7</span>
+        </div>
+
+        <div class="ai-chat-introduction">
+          <h3>Welcome to Global Safaris!</h3>
+          <p>
+            What can we help you with today? Select the topic that best
+            describes your question or problem.
+          </p>
+        </div>
+
+        <form id="aiEnquiryForm" class="ai-enquiry-form">
+
+          <label for="aiProblemSelect">Select your problem or question</label>
+
+          <select id="aiProblemSelect" name="problem" required>
+            <option value="">-- Choose an enquiry --</option>
+            <option value="Hotel Booking">🏨 Hotel Booking</option>
+            <option value="Flight Booking">✈️ Flight Booking</option>
+            <option value="Wildlife Safari">🦁 Wildlife Safari</option>
+            <option value="SGR Booking">🚆 SGR Booking</option>
+            <option value="Tickets">🎟️ Tickets and Events</option>
+            <option value="Shopping">🛍️ Shopping</option>
+            <option value="Payment Support">💳 Payment Support</option>
+            <option value="General Question">❓ General Question</option>
+            <option value="Other">💬 Other Problem</option>
+          </select>
+
+          <label for="aiProblemDetails">Tell us a little more (optional)</label>
+
+          <textarea
+            id="aiProblemDetails"
+            name="details"
+            rows="4"
+            maxlength="1000"
+            placeholder="Describe what you need help with..."
+          ></textarea>
+
+          <button type="submit" class="gold-button" id="aiStartChat">
+            Send to AI & Open Live Chat →
+          </button>
+
+        </form>
+
+      </div>
+
+      <!-- ANIMATED LIVE CHAT ROOM -->
+
+      <div class="ai-live-room" id="aiLiveRoom" hidden>
+
+        <div class="ai-chat-header ai-live-header">
+
+          <div class="ai-chat-avatar">🌍</div>
+
+          <div class="ai-chat-heading">
+            <h2>Global Safaris Live Chat</h2>
+            <p>
+              <span class="ai-online-indicator"></span>
+              AI Assistant online
+            </p>
+          </div>
+
+          <button
+            type="button"
+            class="ai-chat-back"
+            id="aiBackToEnquiries"
+            aria-label="Return to enquiry selection"
+          >
+            ↩
+          </button>
+
+        </div>
+
+        <div class="ai-live-topic" id="aiLiveTopic">
+          Your selected enquiry will appear here.
+        </div>
+
+        <div
+          class="ai-chat-messages"
+          id="aiChatMessages"
+          role="log"
+          aria-live="polite"
+          aria-relevant="additions"
+          aria-label="Global Safaris live chat conversation"
+        ></div>
+
+        <div class="ai-chat-typing" id="aiChatTyping" hidden>
+          <span></span>
+          <span></span>
+          <span></span>
+          <small>Assistant is typing...</small>
+        </div>
+
+        <form class="ai-chat-form" id="aiChatForm">
+
+          <label class="sr-only" for="aiChatInput">
+            Your Global Safaris question
+          </label>
+
+          <textarea
+            id="aiChatInput"
+            name="message"
+            rows="1"
+            maxlength="1000"
+            placeholder="Type your message..."
+            required
+          ></textarea>
+
+          <button type="submit" id="aiChatSend" class="gold-button">
+            Send ➤
+          </button>
+
+        </form>
+
+        <p class="ai-chat-disclaimer">
+          Global Safaris AI provides travel-service information and booking
+          guidance. Prices, schedules and availability must be confirmed
+          by Global Safaris.
+        </p>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- CONTACT - SOCIAL MEDIA ONLY -->
+
+<section class="page inner-page" id="contact">
+
+  <div class="page-banner">
+    <p>WE ARE HERE TO HELP</p>
+    <h1>Contact Global Safaris</h1>
+    <p>Connect with us through our social media platforms.</p>
+  </div>
+
+  <div class="content-wrap">
+
+    <div class="social-section">
+
+      <h2>Connect With Us</h2>
+      <p>Follow Global Safaris on our social media platforms.</p>
+
+      <div class="social-buttons">
+
+        <div class="social-item">
+          <a class="social-button tiktok-button" href="https://www.tiktok.com/@global.safaris" target="_blank" rel="noopener">
+            <span class="social-icon" aria-hidden="true">♪</span>
+            <span class="social-button-text">
+              <strong>TikTok</strong>
+              <small>@global.safaris</small>
+            </span>
+          </a>
+        </div>
+
+        <div class="social-item">
+          <a class="social-button facebook-button" href="https://www.facebook.com/search/top?q=Global%20Booking%20Hub%2023" target="_blank" rel="noopener">
+            <span class="social-icon" aria-hidden="true">f</span>
+            <span class="social-button-text">
+              <strong>Facebook</strong>
+              <small>Global Booking Hub 23</small>
+            </span>
+          </a>
+        </div>
+
+        <div class="social-item">
+          <a class="social-button instagram-button" href="https://www.instagram.com/global.safaris1/" target="_blank" rel="noopener">
+            <span class="social-icon" aria-hidden="true">◎</span>
+            <span class="social-button-text">
+              <strong>Instagram</strong>
+              <small>@global.safaris1</small>
+            </span>
+          </a>
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+</main>
+
+<!-- FOOTER -->
+
+<footer class="footer">
+
+  <h2>GLOBAL <span>SAFARIS</span></h2>
+
+  <p>Where Every Journey Becomes an Adventure.</p>
+
+  <p>Hotels · Flights · Wildlife · SGR · Tickets · Shopping</p>
+
+  <small>© <span id="year"></span> Global Safaris. All rights reserved.</small>
+
+  <small>Bookings are subject to supplier confirmation and availability.</small>
+
+</footer>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/intl-tel-input@25.3.1/build/js/intlTelInput.min.js"></script>
+
+<!-- INTERNATIONAL PHONE NUMBER INITIALIZATION -->
+
+<script>
+(function () {
+
+  function initializeInternationalPhones() {
+
+    if (typeof window.intlTelInput !== "function") {
+      console.warn("International phone input library did not load.");
+      return;
+    }
+
+    document.querySelectorAll(".international-phone").forEach(function (input) {
+
+      if (input.dataset.phoneInitialized === "true") {
+        return;
+      }
+
+      const iti = window.intlTelInput(input, {
+        initialCountry: "ca",
+        preferredCountries: ["ca", "us", "gb", "ke", "ae", "in", "za"],
+        separateDialCode: true,
+        nationalMode: false,
+        formatOnDisplay: true,
+        autoPlaceholder: "polite",
+        utilsScript: "https://cdn.jsdelivr.net/npm/intl-tel-input@25.3.1/build/js/utils.js"
+      });
+
+      input.dataset.phoneInitialized = "true";
+
+      input.addEventListener("countrychange", function () {
+        input.setCustomValidity("");
+      });
+
+      const form = input.closest("form");
+
+      if (form) {
+
+        form.addEventListener("submit", function () {
+
+          if (!input.value.trim()) {
+            return;
+          }
+
+          const fullNumber = iti.getNumber();
+
+          if (fullNumber) {
+            input.value = fullNumber;
+          }
+
+        }, true);
+
+      }
+
+    });
+
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initializeInternationalPhones);
+  } else {
+    initializeInternationalPhones();
+  }
+
+})();
+</script>
+
+<script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+
+<!-- COUNTRY FLAG SELECTOR FUNCTIONALITY -->
+
+<script>
+(function () {
+
+  const selector = document.getElementById("countryFlagSelector");
+
+  if (!selector) return;
+
+  const flagButton = document.getElementById("countryFlagButton");
+  const flagMenu = document.getElementById("countryFlagMenu");
+  const currentFlag = document.getElementById("currentCountryFlag");
+  const countrySelect = document.getElementById("countrySelect");
+
+  const flagOptions = selector.querySelectorAll(".country-flag-option");
+
+  function closeMenu() {
+    flagMenu.classList.remove("open");
+    flagButton.setAttribute("aria-expanded", "false");
+  }
+
+  flagButton.addEventListener("click", function () {
+
+    const isOpen = flagMenu.classList.toggle("open");
+
+    flagButton.setAttribute("aria-expanded", String(isOpen));
+
+  });
+
+  flagOptions.forEach(function (option) {
+
+    option.addEventListener("click", function () {
+
+      const countryCode = option.dataset.country;
+      const flagImage = option.querySelector("img");
+
+      countrySelect.value = countryCode;
+
+      currentFlag.src = flagImage.src;
+      currentFlag.alt = flagImage.alt;
+
+      flagOptions.forEach(function (item) {
+        item.classList.remove("selected");
+      });
+
+      option.classList.add("selected");
+
+      countrySelect.dispatchEvent(new Event("change", {
+        bubbles: true
+      }));
+
+      closeMenu();
+
+    });
+
+  });
+
+  document.addEventListener("click", function (event) {
+
+    if (!selector.contains(event.target)) {
+      closeMenu();
+    }
+
+  });
+
+  document.addEventListener("keydown", function (event) {
+
+    if (event.key === "Escape") {
+      closeMenu();
+      flagButton.focus();
+    }
+
+  });
+
+  countrySelect.addEventListener("change", function () {
+
+    const selectedOption = selector.querySelector(
+      '.country-flag-option[data-country="' + countrySelect.value + '"]'
+    );
+
+    if (!selectedOption) return;
+
+    const image = selectedOption.querySelector("img");
+
+    currentFlag.src = image.src;
+    currentFlag.alt = image.alt;
+
+    flagOptions.forEach(function (item) {
+      item.classList.toggle("selected", item === selectedOption);
+    });
+
+  });
+
+})();
+</script>
+
+<!-- HEADER FOLDING ON SCROLL -->
+
+<script>
+(function () {
+
+  const header = document.querySelector(".header");
+
+  if (!header) return;
+
+  let previousScrollPosition = window.scrollY;
+  let scrollTicking = false;
+
+  function handleHeaderScroll() {
+
+    const currentScrollPosition = window.scrollY;
+    const difference = currentScrollPosition - previousScrollPosition;
+
+    if (currentScrollPosition <= 80) {
+
+      header.classList.remove("header-folded");
+
+    } else if (difference > 4) {
+
+      header.classList.add("header-folded");
+
+    } else if (difference < -4) {
+
+      header.classList.remove("header-folded");
+
+    }
+
+    previousScrollPosition = currentScrollPosition;
+    scrollTicking = false;
+
+  }
+
+  window.addEventListener("scroll", function () {
+
+    if (!scrollTicking) {
+
+      window.requestAnimationFrame(handleHeaderScroll);
+      scrollTicking = true;
+
+    }
+
+  }, { passive: true });
+
+})();
+</script>
+
+<!-- MAIN WEBSITE JAVASCRIPT -->
+
+<script src="script.js"></script>
+
+</body>
+</html>
